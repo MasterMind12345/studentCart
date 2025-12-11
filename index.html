@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte d'Étudiant Numérique - IUT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+    --primary-blue: #1a5fb4;
+    --secondary-blue: #2d7bd4;
+    --accent-teal: #26a69a;
+    --dark-gray: #2d3748;
+    --medium-gray: #4a5568;
+    --light-gray: #f7fafc;
+    --pure-white: #ffffff;
+    --success-green: #38a169;
+    --gradient-primary: linear-gradient(135deg, #1a5fb4 0%, #2d7bd4 100%);
+    --gradient-secondary: linear-gradient(135deg, #26a69a 0%, #38b2ac 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+    color: var(--dark-gray);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 40px;
+    background-color: var(--pure-white);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--dark-gray);
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+h1:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+h1 i {
+    margin-right: 15px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--medium-gray);
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: var(--pure-white);
+    color: var(--dark-gray);
+    font-size: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+}
+
+input:hover, select:hover {
+    border-color: var(--secondary-blue);
+    transform: translateY(-2px);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+    transform: translateY(-2px);
+}
+
+input[type="file"] {
+    padding: 12px;
+}
+
+small {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #718096;
+}
+
+/* Styles pour la galerie */
+.actions {
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--gradient-primary);
+    color: var(--pure-white);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(26, 95, 180, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(26, 95, 180, 0.3);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.empty-gallery {
+    text-align: center;
+    padding: 80px 20px;
+    color: #a0aec0;
+}
+
+.empty-gallery i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.8;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--pure-white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.card:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-blue);
+}
+
+.card:hover:before {
+    opacity: 1;
+}
+
+.card-image {
+    height: 220px;
+    background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.no-image {
+    font-size: 4rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.5;
+}
+
+.card-info {
+    padding: 24px;
+}
+
+/* Styles pour l'upload d'image */
+.upload-container {
+    position: relative;
+    margin-top: 15px;
+    border: 2px dashed #cbd5e0;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.3s;
+    background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+    cursor: pointer;
+}
+
+.upload-container:hover {
+    border-color: var(--secondary-blue);
+    background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%);
+    transform: translateY(-2px);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.upload-text {
+    margin-bottom: 20px;
+    color: var(--medium-gray);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--gradient-primary);
+    color: var(--pure-white);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(26, 95, 180, 0.2);
+    border: none;
+}
+
+.upload-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(26, 95, 180, 0.3);
+}
+
+#photo {
+    display: none;
+}
+
+.preview-container {
+    margin-top: 25px;
+    display: none;
+}
+
+.preview-image {
+    max-width: 180px;
+    max-height: 180px;
+    border-radius: 12px;
+    border: 3px solid var(--primary-blue);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Améliorations pour la galerie */
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.search-container {
+    position: relative;
+    width: 350px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    background-color: var(--pure-white);
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    color: var(--dark-gray);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.search-container input:focus {
+    padding-left: 48px;
+    border-color: var(--primary-blue);
+}
+
+.search-container i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-blue);
+    font-size: 1.2rem;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    background-color: var(--pure-white);
+    border: 2px solid #e2e8f0;
+    color: var(--medium-gray);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: var(--gradient-primary);
+    color: var(--pure-white);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(26, 95, 180, 0.2);
+}
+
+/* Animation pour les cartes */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.card {
+    animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    opacity: 0;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+
+.gallery-link {
+    text-align: center;
+    margin: 40px 0 20px;
+}
+
+.gallery-link a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: var(--pure-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 2px solid #e2e8f0;
+}
+
+.gallery-link a:hover {
+    background: var(--gradient-primary);
+    color: var(--pure-white);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(26, 95, 180, 0.3);
+    border-color: transparent;
+}
+
+.gallery-link i {
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+}
+
+.gallery-link a:hover i {
+    transform: translateX(5px);
+}
+
+.card-info h3 {
+    color: var(--dark-gray);
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.card-info p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--medium-gray);
+    line-height: 1.5;
+}
+
+.card-info small {
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+.card-actions {
+    padding: 0 24px 24px;
+}
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--pure-white);
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-download:hover {
+    background: var(--gradient-primary);
+    color: var(--pure-white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(26, 95, 180, 0.2);
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 20px;
+    background: var(--gradient-primary);
+    color: var(--pure-white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(26, 95, 180, 0.3);
+}
+
+.submit-btn:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(26, 95, 180, 0.4);
+}
+
+.submit-btn:hover:before {
+    left: 100%;
+}
+
+.submit-btn i {
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+    
+    .container {
+        padding: 25px 20px;
+        margin: 15px auto;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-container {
+        width: 100%;
+    }
+}
+
+/* Styles pour l'explorateur de fichiers */
+.file-explorer {
+    margin-bottom: 50px;
+    padding: 30px;
+    background: var(--pure-white);
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.file-explorer h2 {
+    color: var(--dark-gray);
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-explorer h2 i {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.8rem;
+}
+
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.file-item {
+    background-color: var(--pure-white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.file-item:hover {
+    border-color: var(--primary-blue);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.file-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.file-name {
+    word-break: break-all;
+    text-align: center;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    font-weight: 500;
+    color: var(--dark-gray);
+}
+
+.file-actions {
+    margin-top: auto;
+}
+
+.file-download {
+    color: var(--primary-blue);
+    transition: all 0.3s;
+    font-size: 1.5rem;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(26, 95, 180, 0.1);
+}
+
+.file-download:hover {
+    color: var(--pure-white);
+    background: var(--gradient-primary);
+    transform: translateY(-2px);
+}
+
+/* Styles améliorés pour select */
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: var(--pure-white);
+    color: var(--dark-gray);
+    font-size: 16px;
+    transition: all 0.3s;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231a5fb4'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 24px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+select:hover {
+    border-color: var(--secondary-blue);
+    transform: translateY(-2px);
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+}
+
+/* Styles SweetAlert */
+.swal-wide {
+    width: 600px !important;
+    max-width: 80%;
+    border-radius: 20px !important;
+    padding: 30px !important;
+}
+
+.swal2-title {
+    color: var(--dark-gray) !important;
+    font-weight: 700 !important;
+}
+
+.swal2-content {
+    white-space: pre-line;
+    color: var(--medium-gray) !important;
+}
+
+.swal2-confirm {
+    background: var(--gradient-primary) !important;
+    border-radius: 10px !important;
+    padding: 12px 30px !important;
+    font-weight: 600 !important;
+}
+
+/* Styles pour erreurs et validation */
+.error-highlight {
+    border: 2px solid #e53e3e !important;
+    animation: pulse 0.5s ease-in-out;
+    background-color: rgba(229, 62, 62, 0.05);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.dragover {
+    border: 2px dashed var(--primary-blue) !important;
+    background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%) !important;
+    transform: translateY(-2px);
+}
+
+/* Badges et étiquettes */
+.success-badge {
+    background: linear-gradient(135deg, #38a169 0%, #48bb78 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.info-badge {
+    background: linear-gradient(135deg, #3182ce 0%, #4299e1 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Effets de loading */
+.loading-spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(26, 95, 180, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--primary-blue);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Ombre portée améliorée */
+.shadow-soft {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-medium {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-hard {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-id-card"></i> Carte d'Étudiant IUT 2024/2025</h1>
+        
+        <form id="studentForm" enctype="multipart/form-data">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nom">Nom et Prénom</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date_naissance">Date de Naissance</label>
+                    <input type="date" id="date_naissance" name="date_naissance" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lieu_naissance">Lieu de Naissance</label>
+                    <input type="text" id="lieu_naissance" name="lieu_naissance" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sexe">Sexe</label>
+                    <select id="sexe" name="sexe" required>
+                        <option value="">Sélectionner</option>
+                        <option value="MALE">MALE</option>
+                        <option value="FEMALE">FEMALE</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="formation">Formation</label>
+                    <select id="formation" name="formation" required>
+                        <option value="">Sélectionner</option>
+                        <option value="FA">FA</option>
+                        <option value="FI">FI</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="matricule">Matricule</label>
+                    <input type="text" id="matricule" name="matricule" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialite">Spécialité/Filière</label>
+                    <input type="text" id="specialite" name="specialite" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cycle">Cycle</label>
+                    <input type="text" id="cycle" name="cycle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact">Contact</label>
+                    <input type="tel" id="contact" name="contact" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="salle">Salle de Classe</label>
+                    <select id="salle" name="salle" required>
+                        <option value="">Sélectionner une salle</option>
+                        <option value="E302">E302</option>
+                        <option value="E301">E301</option>
+                        <option value="E202">E202</option>
+                        <option value="B1">B1</option>
+                        <option value="D4">D4</option>
+                        <option value="A21">A21</option>
+                        <option value="AMPHI">AMPHI</option>
+                        <option value="AUDIO2">AUDIO2</option>
+                        <option value="A11">A11</option>
+                        <option value="A12">A12</option>
+                        <option value="A13">A13</option>
+                        <option value="A22">A22</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="photo">Photo 4x4 (fond blanc)</label>
+                    <div class="upload-container" id="uploadContainer">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">
+                            Glissez-déposez votre photo ou cliquez pour sélectionner
+                        </div>
+                        <label class="upload-btn" for="photo">
+                            <i class="fas fa-folder-open"></i> Choisir un fichier
+                        </label>
+                        <input type="file" id="photo" name="photo" accept="image/*" required>
+                        <div class="preview-container" id="previewContainer">
+                            <img class="preview-image" id="previewImage" src="#" alt="Aperçu de l'image">
+                        </div>
+                    </div>
+                    <small>Formats acceptés: JPEG, PNG | Taille max: 5MB | Fond blanc requis</small>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-id-card"></i> Générer la Carte
+            </button>
+        </form>
+    </div>
+    
+    <div class="gallery-link">
+        <a href="gallery.php"><i class="fas fa-images"></i> Voir la galerie des cartes</a>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

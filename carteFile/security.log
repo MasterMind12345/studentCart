@@ -1,0 +1,69 @@
+[2025-06-25 01:31:46] CODE:400 | IP:127.0.0.1 | MATRICULE:ABC1
+Erreur de matricule
+
+Le matricule doit comporter exactement 6 caractères.
+Exemple: ABC123
+
+Veuillez vérifier votre saisie.
+/opt/lampp/htdocs/projet-carte-etudiant/generate.php:36
+
+[2025-06-25 01:32:02] CODE:409 | IP:127.0.0.1 | MATRICULE:ABC123
+Une carte existe déjà pour cet étudiant dans cette salle.
+
+Fichier existant: ALbert_AUDIO2.docx
+
+Si vous pensez qu'il s'agit d'une erreur, contactez l'administration.
+/opt/lampp/htdocs/projet-carte-etudiant/generate.php:153
+
+[2025-06-25 01:33:00] CODE:400 | IP:127.0.0.1 | MATRICULE:AB123
+Erreur de matricule
+
+Le matricule doit comporter exactement 6 caractères.
+Exemple: ABC123
+
+Veuillez vérifier votre saisie.
+/opt/lampp/htdocs/projet-carte-etudiant/generate.php:36
+
+[2025-06-25 01:35:08] CODE:400 | IP:127.0.0.1 | MATRICULE:Z
+Erreur de matricule
+
+Le matricule doit comporter exactement 6 caractères.
+Exemple: ABC123
+
+Veuillez vérifier votre saisie.
+/opt/lampp/htdocs/projet-carte-etudiant/generate.php:36
+
+[2025-06-25 01:39:20] CODE:400 | IP:127.0.0.1 | MATRICULE:Z
+Erreur de matricule
+
+Le matricule doit comporter exactement 6 caractères.
+Exemple: ABC123
+
+Veuillez vérifier votre saisie.
+/opt/lampp/htdocs/projet-carte-etudiant/generate.php:36
+
+[2025-06-25 01:41:30] CODE:400 | IP:127.0.0.1 | MATRICULE:Z
+Erreur de matricule
+
+Le matricule doit comporter exactement 6 caractères.
+Exemple: ABC123
+
+Veuillez vérifier votre saisie.
+/opt/lampp/htdocs/projet-carte-etudiant/generate.php:36
+
+[2025-06-25 01:45:01] CODE:409 | IP:127.0.0.1 | MATRICULE:DEF456
+Une carte existe déjà pour cet étudiant dans cette salle.
+
+Fichier existant: ALber_A11.docx
+
+Si vous pensez qu'il s'agit d'une erreur, contactez l'administration.
+/opt/lampp/htdocs/projet-carte-etudiant/generate.php:153
+
+[2025-06-25 02:06:12] CODE:409 | IP:127.0.0.1 | MATRICULE:DEF456
+Une carte existe déjà pour cet étudiant dans cette salle.
+
+Fichier existant: ALber_tony_A11.docx
+
+Si vous pensez qu'il s'agit d'une erreur, contactez l'administration.
+/opt/lampp/htdocs/projet-carte-etudiant/generate.php:124
+
